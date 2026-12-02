@@ -63,6 +63,13 @@
     .education-date { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .education-detail { min-width: 0; }
     h3 { font-size: 1.0625rem; line-height: 1.6; font-weight: 650; }
+    .license-toggle { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+    .license-toggle > summary { padding: .8rem 1rem; background: #f6f8fa; color: var(--ink); font-size: .9375rem; font-weight: 650; cursor: pointer; }
+    .license-toggle > summary::marker { color: var(--accent); }
+    .license-toggle > summary:hover { background: #eef3f7; }
+    .license-toggle > summary:focus-visible { outline: 3px solid #7395b2; outline-offset: -3px; }
+    .license-toggle[open] > summary { border-bottom: 1px solid var(--line); }
+    .license-content { padding: 1rem; }
     .certification-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
     .certification-table col:nth-child(1) { width: 34%; }
     .certification-table col:nth-child(2) { width: 41%; }
@@ -363,51 +370,57 @@
       <section class="content-section" id="certifications" aria-labelledby="certifications-title">
         <div class="section-heading"><h2 id="certifications-title">자격증</h2><span class="section-english">Licenses &amp; Certifications</span></div>
         <!-- 자격증: 각 tr 안의 자격명, 발급기관, 취득일을 수정하세요. 추가하려면 해당 분류의 tr 블록을 복사하세요. -->
-        <table class="certification-table" aria-label="자격증 발급기관 및 취득일">
-          <colgroup><col><col><col></colgroup>
-          <thead><tr><th scope="col">자격명</th><th scope="col">발급기관</th><th scope="col">취득일</th></tr></thead>
-          <tbody>
-            <tr class="certification-group-label"><th scope="rowgroup" colspan="3">운전면허</th></tr>
-            <tr>
-              <th scope="row">1종 보통</th>
-              <td>경기도남부경찰청</td>
-              <td><time class="certification-date" datetime="2018-03-09">2018.03.09</time></td>
-            </tr>
-            <tr>
-              <th scope="row">1종 대형</th>
-              <td>경기도남부경찰청</td>
-              <td><time class="certification-date" datetime="2021-02-10">2021.02.10</time></td>
-            </tr>
-            <tr>
-              <th scope="row">특수(대형견인)</th>
-              <td>경기도남부경찰청</td>
-              <td><time class="certification-date" datetime="2021-12-27">2021.12.27</time></td>
-            </tr>
-            <tr>
-              <th scope="row">특수(구난차)</th>
-              <td>경기도남부경찰청</td>
-              <td><time class="certification-date" datetime="2021-04-30">2021.04.30</time></td>
-            </tr>
-            <tr>
-              <th scope="row">2종 소형</th>
-              <td>경기도남부경찰청</td>
-              <td><time class="certification-date" datetime="2022-11-24">2022.11.24</time></td>
-            </tr>
-          </tbody>
-          <tbody>
-            <tr class="certification-group-label"><th scope="rowgroup" colspan="3">운송 자격</th></tr>
-            <tr>
-              <th scope="row">버스운전자격증</th>
-              <td>한국교통안전공단</td>
-              <td><time class="certification-date" datetime="2020-09-24">2020.09.24</time></td>
-            </tr>
-            <tr>
-              <th scope="row">화물운송자격증</th>
-              <td>한국교통안전공단</td>
-              <td><time class="certification-date" datetime="2020-10-05">2020.10.05</time></td>
-            </tr>
-          </tbody>
-        </table>
+        <!-- 면허·운송 자격은 아래 토글로 묶었습니다. 그 외 자격증은 details 태그 밖에 별도로 추가할 수 있습니다. -->
+        <details class="license-toggle">
+          <summary>운전면허 및 운송 자격</summary>
+          <div class="license-content">
+            <table class="certification-table" aria-label="자격증 발급기관 및 취득일">
+              <colgroup><col><col><col></colgroup>
+              <thead><tr><th scope="col">자격명</th><th scope="col">발급기관</th><th scope="col">취득일</th></tr></thead>
+              <tbody>
+                <tr class="certification-group-label"><th scope="rowgroup" colspan="3">운전면허</th></tr>
+                <tr>
+                  <th scope="row">1종 보통</th>
+                  <td>경기도남부경찰청</td>
+                  <td><time class="certification-date" datetime="2018-03-09">2018.03.09</time></td>
+                </tr>
+                <tr>
+                  <th scope="row">1종 대형</th>
+                  <td>경기도남부경찰청</td>
+                  <td><time class="certification-date" datetime="2021-02-10">2021.02.10</time></td>
+                </tr>
+                <tr>
+                  <th scope="row">특수(대형견인)</th>
+                  <td>경기도남부경찰청</td>
+                  <td><time class="certification-date" datetime="2021-12-27">2021.12.27</time></td>
+                </tr>
+                <tr>
+                  <th scope="row">특수(구난차)</th>
+                  <td>경기도남부경찰청</td>
+                  <td><time class="certification-date" datetime="2021-04-30">2021.04.30</time></td>
+                </tr>
+                <tr>
+                  <th scope="row">2종 소형</th>
+                  <td>경기도남부경찰청</td>
+                  <td><time class="certification-date" datetime="2022-11-24">2022.11.24</time></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr class="certification-group-label"><th scope="rowgroup" colspan="3">운송 자격</th></tr>
+                <tr>
+                  <th scope="row">버스운전자격증</th>
+                  <td>한국교통안전공단</td>
+                  <td><time class="certification-date" datetime="2020-09-24">2020.09.24</time></td>
+                </tr>
+                <tr>
+                  <th scope="row">화물운송자격증</th>
+                  <td>한국교통안전공단</td>
+                  <td><time class="certification-date" datetime="2020-10-05">2020.10.05</time></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </section>
     </div>
   </main>
