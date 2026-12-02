@@ -63,6 +63,18 @@
     .education-date { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .education-detail { min-width: 0; }
     h3 { font-size: 1.0625rem; line-height: 1.6; font-weight: 650; }
+    .awards-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .9375rem; }
+    .awards-table col:nth-child(1) { width: 40%; }
+    .awards-table col:nth-child(2) { width: 35%; }
+    .awards-table col:nth-child(3) { width: 25%; }
+    .awards-table th, .awards-table td { padding: .7rem .75rem .7rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .awards-table th:last-child, .awards-table td:last-child { padding-right: 0; }
+    .awards-table thead th { padding-top: 0; color: var(--muted); font-size: .875rem; font-weight: 500; }
+    .awards-table th[scope="row"] { font-weight: 500; }
+    .awards-table td { color: #536272; }
+    .award-date { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .awards-table .awards-empty td { padding-block: 1rem; color: var(--muted); font-size: .875rem; }
+    .award-row ~ .awards-empty { display: none; }
     .license-toggle { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
     .license-toggle > summary { padding: .8rem 1rem; background: #f6f8fa; color: var(--ink); font-size: .9375rem; font-weight: 650; cursor: pointer; }
     .license-toggle > summary::marker { color: var(--accent); }
@@ -121,7 +133,7 @@
       .wrap { width: calc(100% - 2.5rem); }
       .site-header { min-height: 72px; gap: .5rem 1rem; padding-block: .8rem; }
       .wordmark { font-size: .9375rem; }
-      .top-nav { gap: 1rem; font-size: .875rem; }
+      .top-nav { gap: .25rem 1rem; font-size: .875rem; }
       .masthead-inner { padding-block: 2.5rem 2.7rem; }
       .page-layout { grid-template-columns: 1fr; gap: 2.7rem; padding-block: 2.2rem 3.5rem; }
       .profile { position: static; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
@@ -134,6 +146,10 @@
       .research-interests > div, .skills-list > div { grid-template-columns: 1fr; gap: .2rem; }
       .project-meta { flex-wrap: wrap; }
       .project-role { flex-basis: 100%; padding-left: 0; border-left: 0; }
+      .awards-table { font-size: .875rem; }
+      .awards-table th, .awards-table td { padding-right: .5rem; }
+      .awards-table th:last-child, .awards-table td:last-child { padding-right: 0; }
+      .award-date { font-size: .75rem; }
       .certification-table { font-size: .8125rem; }
       .certification-table th, .certification-table td { padding-right: .5rem; }
       .certification-table th:last-child, .certification-table td:last-child { padding-right: 0; }
@@ -161,7 +177,7 @@
   <a class="skip-link" href="#main">본문으로 바로가기</a>
   <header class="site-header wrap">
     <a class="wordmark" href="#top">Research Portfolio</a>
-    <nav class="top-nav" aria-label="주 메뉴"><a href="#about">소개</a><a href="#skills">스킬</a><a href="#projects">프로젝트</a><a href="#publications">논문</a><a href="#study">공부 노트</a><a href="#certifications">자격증</a></nav>
+    <nav class="top-nav" aria-label="주 메뉴"><a href="#about">소개</a><a href="#skills">스킬</a><a href="#projects">프로젝트</a><a href="#publications">논문</a><a href="#study">공부 노트</a><a href="#awards">수상내역</a><a href="#certifications">자격증</a></nav>
   </header>
   <div class="masthead" id="top">
     <div class="masthead-inner wrap">
@@ -186,7 +202,7 @@
       </dl>
       <div class="profile-links"><a class="text-link" href="https://github.com/Mirnamu">GitHub</a></div>
       <nav class="side-nav" aria-label="본문 목차">
-        <a href="#about">소개</a><a href="#education">학력 및 경력</a><a href="#research">연구 관심 분야</a><a href="#skills">스킬</a><a href="#projects">프로젝트</a><a href="#publications">논문 기록</a><a href="#study">공부 노트</a><a href="#certifications">자격증</a>
+        <a href="#about">소개</a><a href="#education">학력 및 경력</a><a href="#research">연구 관심 분야</a><a href="#skills">스킬</a><a href="#projects">프로젝트</a><a href="#publications">논문 기록</a><a href="#study">공부 노트</a><a href="#awards">수상내역</a><a href="#certifications">자격증</a>
       </nav>
     </aside>
     <div class="content">
@@ -366,6 +382,26 @@
           -->
           <p class="study-empty">아직 등록된 공부 노트가 없습니다.</p>
         </div>
+      </section>
+      <section class="content-section" id="awards" aria-labelledby="awards-title">
+        <div class="section-heading"><h2 id="awards-title">수상내역</h2><span class="section-english">Honors &amp; Awards</span></div>
+        <table class="awards-table" aria-label="수상명, 수여기관 및 수상일">
+          <colgroup><col><col><col></colgroup>
+          <thead><tr><th scope="col">수상명</th><th scope="col">수여기관</th><th scope="col">수상일</th></tr></thead>
+          <tbody>
+            <!-- 수상내역 추가:
+                 아래 tr 블록을 복사하여 이 주석이 끝나는 곳과 awards-empty 사이에 붙여 넣으세요.
+                 새 항목은 최신순으로 추가하고 수상명, 수여기관, 수상일을 수정하세요.
+                 항목을 추가하면 빈 목록 안내는 자동으로 숨겨집니다.
+            <tr class="award-row">
+              <th scope="row">수상명</th>
+              <td>수여기관</td>
+              <td><time class="award-date" datetime="2026-12-02">2026.12.02</time></td>
+            </tr>
+            -->
+            <tr class="awards-empty"><td colspan="3">등록된 수상내역이 없습니다.</td></tr>
+          </tbody>
+        </table>
       </section>
       <section class="content-section" id="certifications" aria-labelledby="certifications-title">
         <div class="section-heading"><h2 id="certifications-title">자격증</h2><span class="section-english">Licenses &amp; Certifications</span></div>
